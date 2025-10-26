@@ -1,0 +1,352 @@
+{
+  "info": {
+    "name": "Eco-Peta API",
+    "description": "Collection untuk testing Eco-Peta Backend API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:5000/api/v1",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test User\",\n  \"email\": \"test@example.com\",\n  \"password\": \"password123\",\n  \"phone\": \"08123456789\",\n  \"role\": \"public\",\n  \"address\": {\n    \"street\": \"Jl. Test No. 123\",\n    \"city\": \"Jakarta\",\n    \"province\": \"DKI Jakarta\",\n    \"coordinates\": {\n      \"coordinates\": [106.8229, -6.2088]\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/register",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "register"]
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "pm.environment.set(\"token\", jsonData.token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"test@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/me",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "me"]
+            }
+          }
+        },
+        {
+          "name": "Update Details",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Name\",\n  \"phone\": \"08199999999\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/updatedetails",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "updatedetails"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Locations",
+      "item": [
+        {
+          "name": "Get All Locations",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/locations",
+              "host": ["{{base_url}}"],
+              "path": ["locations"]
+            }
+          }
+        },
+        {
+          "name": "Get Nearby Locations",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/locations?lat=-6.2088&lng=106.8229&radius=5",
+              "host": ["{{base_url}}"],
+              "path": ["locations"],
+              "query": [
+                {
+                  "key": "lat",
+                  "value": "-6.2088"
+                },
+                {
+                  "key": "lng",
+                  "value": "106.8229"
+                },
+                {
+                  "key": "radius",
+                  "value": "5"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Single Location",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/locations/:id",
+              "host": ["{{base_url}}"],
+              "path": ["locations", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Location",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Bank Sampah Sejahtera\",\n  \"type\": \"bank_sampah\",\n  \"description\": \"Bank sampah yang melayani wilayah Jakarta Selatan\",\n  \"address\": {\n    \"street\": \"Jl. Kebayoran Lama No. 45\",\n    \"city\": \"Jakarta\",\n    \"province\": \"DKI Jakarta\",\n    \"postalCode\": \"12240\"\n  },\n  \"location\": {\n    \"coordinates\": [106.7844, -6.2476]\n  },\n  \"contact\": {\n    \"phone\": \"021-12345678\",\n    \"email\": \"info@banksampahsejahtera.com\",\n    \"whatsapp\": \"08123456789\"\n  },\n  \"services\": [\"pickup\", \"dropoff\"]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/locations",
+              "host": ["{{base_url}}"],
+              "path": ["locations"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Pickup Requests",
+      "item": [
+        {
+          "name": "Get All Pickups",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/pickups",
+              "host": ["{{base_url}}"],
+              "path": ["pickups"]
+            }
+          }
+        },
+        {
+          "name": "Create Pickup Request",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"location\": \"location_id_here\",\n  \"wasteItems\": [\n    {\n      \"category\": \"category_id_here\",\n      \"estimatedWeight\": 5,\n      \"unit\": \"kg\",\n      \"notes\": \"Botol plastik bersih\"\n    }\n  ],\n  \"pickupAddress\": {\n    \"street\": \"Jl. Gatot Subroto 45\",\n    \"city\": \"Jakarta\",\n    \"coordinates\": [106.8229, -6.2088],\n    \"notes\": \"Rumah cat hijau, dekat minimarket\"\n  },\n  \"scheduledDate\": \"2024-11-15\",\n  \"timeSlot\": \"morning\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/pickups",
+              "host": ["{{base_url}}"],
+              "path": ["pickups"]
+            }
+          }
+        },
+        {
+          "name": "Get My Requests",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/pickups/my-requests",
+              "host": ["{{base_url}}"],
+              "path": ["pickups", "my-requests"]
+            }
+          }
+        },
+        {
+          "name": "Update Status",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"confirmed\",\n  \"notes\": \"Penjemputan akan dilakukan besok pagi\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/pickups/:id/status",
+              "host": ["{{base_url}}"],
+              "path": ["pickups", ":id", "status"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reviews",
+      "item": [
+        {
+          "name": "Get Location Reviews",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/locations/:locationId/reviews",
+              "host": ["{{base_url}}"],
+              "path": ["locations", ":locationId", "reviews"],
+              "variable": [
+                {
+                  "key": "locationId",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add Review",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rating\": 5,\n  \"comment\": \"Pelayanan sangat baik dan ramah!\",\n  \"ratingBreakdown\": {\n    \"service\": 5,\n    \"cleanliness\": 5,\n    \"pricing\": 4,\n    \"responsiveness\": 5\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/locations/:locationId/reviews",
+              "host": ["{{base_url}}"],
+              "path": ["locations", ":locationId", "reviews"],
+              "variable": [
+                {
+                  "key": "locationId",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
